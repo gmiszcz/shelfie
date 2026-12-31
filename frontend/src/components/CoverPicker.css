@@ -26,7 +26,7 @@
 }
 
 .cover-preview > i {
-  font-size: var(--fs-xl);
+  font-size: 2.5rem;
 }
 
 .cover-actions {

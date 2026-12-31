@@ -554,7 +554,7 @@ export function Series() {
 
       {!loading && series.length === 0 && (
         <div className="empty-state">
-          <i className="pi pi-bookmark" style={{ fontSize: 'var(--fs-xl)' }} />
+          <i className="pi pi-bookmark" style={{ fontSize: '2.5rem' }} />
           <p>No series yet. Series are detected from the books in your library.</p>
         </div>
       )}

@@ -18,7 +18,7 @@
 .rank-toolbar-count {
   color: var(--app-text-muted);
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: 0.78rem;
   letter-spacing: 0.02em;
 }
 
@@ -45,8 +45,8 @@
 .rank-section-head h2 {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
-  font-weight: 600;
+  font-size: var(--label-size);
+  font-weight: 500;
   letter-spacing: var(--label-tracking);
   text-transform: uppercase;
   color: var(--app-text-faint);
@@ -78,7 +78,7 @@
 
 .rank-counter {
   color: var(--app-text-muted);
-  font-size: var(--fs-md);
+  font-size: 0.9rem;
 }
 
 .rank-toggle {
@@ -121,7 +121,7 @@
 
 .rank-title .a {
   color: var(--app-text-muted);
-  font-size: var(--fs-sm);
+  font-size: 0.85rem;
 }
 
 .rank-score {
@@ -143,7 +143,7 @@
   border: 1px solid var(--app-border);
   border-radius: var(--custom-border-radius);
   color: var(--app-text);
-  font-size: var(--fs-md);
+  font-size: 0.9rem;
   line-height: 1.5;
 }
 
@@ -162,7 +162,7 @@
   content: '\e902'; /* pi-chevron-down */
   font-family: 'primeicons';
   margin-left: auto;
-  font-size: var(--fs-sm);
+  font-size: 0.75rem;
   color: var(--app-text-faint);
   transition: transform 0.15s ease;
 }
@@ -172,7 +172,7 @@
 
 .rank-infobox .pi-info-circle {
   color: var(--app-accent);
-  font-size: var(--fs-lg);
+  font-size: 1.2rem;
 }
 
 .rank-infobox code {
@@ -189,7 +189,7 @@
 }
 
 .rank-confidence-label {
-  font-size: var(--fs-sm);
+  font-size: 0.8rem;
   color: var(--app-text-muted);
 }
 
@@ -209,7 +209,7 @@
   }
   .rank-counter {
     grid-column: 1 / -1;
-    font-size: var(--fs-sm);
+    font-size: 0.8rem;
   }
   .rank-focus,
   .rank-category,
@@ -220,7 +220,7 @@
   }
   .rank-section-controls .p-dropdown .p-dropdown-label {
     padding: var(--small-gap) var(--default-padding);
-    font-size: var(--fs-sm);
+    font-size: 0.85rem;
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -231,17 +231,17 @@
     flex: 1 1 auto;
     justify-content: center;
     padding: var(--small-gap) var(--big-padding);
-    font-size: var(--fs-sm);
+    font-size: 0.85rem;
   }
   .rank-infobox {
     padding: 0 var(--default-padding);
-    font-size: var(--fs-sm);
+    font-size: 0.82rem;
   }
   .rank-infobox[open] {
     padding-bottom: var(--default-padding);
   }
   .rank-infobox-summary {
-    font-size: var(--fs-sm);
+    font-size: 0.85rem;
   }
   .rank-compare-panel,
   .rank-table-panel {
@@ -282,7 +282,7 @@
     border-bottom: none;
   }
   .rank-mobile-row .rank-number {
-    font-size: var(--fs-sm);
+    font-size: 0.85rem;
     text-align: right;
   }
   .rank-mobile-row .ui-cover--thumb {
@@ -292,11 +292,11 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    gap: 0;
+    gap: 2px;
   }
   .rank-mobile-main .t {
     font-weight: 600;
-    font-size: var(--fs-md);
+    font-size: 0.92rem;
     line-height: 1.2;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -304,16 +304,16 @@
   }
   .rank-mobile-main .a {
     color: var(--app-text-muted);
-    font-size: var(--fs-sm);
+    font-size: 0.78rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
   .rank-mobile-stars .half-star-star {
-    font-size: var(--fs-sm);
+    font-size: 0.8rem;
   }
   .rank-mobile-row .rank-score {
-    font-size: var(--fs-md);
+    font-size: 0.95rem;
   }
   .rank-mobile-row .p-button {
     width: 2.2rem;

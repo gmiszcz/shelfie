@@ -29,7 +29,7 @@
 }
 
 .global-mic .mic-button-global i {
-  font-size: var(--fs-lg);
+  font-size: 1.25rem;
 }
 
 .global-mic .mic-button-global:hover:not(:disabled) {
@@ -122,7 +122,7 @@
 .global-mic-toast-transcript {
   margin: 0;
   padding-right: var(--big-padding);
-  font-size: var(--fs-sm);
+  font-size: 0.8rem;
   color: var(--app-text-muted);
   display: flex;
   align-items: baseline;
@@ -134,13 +134,13 @@
 
 .global-mic-toast-transcript .pi {
   color: var(--app-accent);
-  font-size: var(--fs-sm);
+  font-size: 0.75rem;
 }
 
 .global-mic-toast-reply {
   margin: 0;
   padding-right: var(--big-padding);
-  font-size: var(--fs-md);
+  font-size: 0.9rem;
   line-height: 1.4;
   color: var(--app-text);
   /* Keep the toast compact: clamp a long reply to three lines. */
@@ -156,7 +156,7 @@
 }
 
 .global-mic-toast-hint {
-  font-size: var(--fs-sm);
+  font-size: 0.72rem;
   letter-spacing: var(--label-tracking);
   text-transform: uppercase;
   color: var(--app-text-faint);
