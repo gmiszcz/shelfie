@@ -15,6 +15,7 @@ from app.api.routes import (
     preferences,
     ratings,
     search,
+    secret_transfer,
     series,
     stats,
     transcribe,
@@ -29,6 +30,7 @@ api_router.include_router(books.router)
 api_router.include_router(covers.router)
 api_router.include_router(cover_fill.router)
 api_router.include_router(search.router)
+api_router.include_router(secret_transfer.router)
 api_router.include_router(stats.router)
 api_router.include_router(ratings.router)
 api_router.include_router(series.router)

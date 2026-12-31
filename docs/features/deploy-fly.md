@@ -8,6 +8,7 @@ Live app: https://mybooks.fly.dev (Fly app `mybooks`, region `fra`).
 push to dev  -> backend + frontend checks (no image push, no deploy)
 merge to main -> checks -> docker job: build linux/amd64+arm64, push ghcr.io/gmiszcz/shelfie:<sha>
               -> deploy job: flyctl deploy --image ghcr.io/gmiszcz/shelfie:<sha>  (Fly pulls from public GHCR)
+                 (+ optional one-time secret transfer, see secret-transfer.md)
 ```
 
 - Fly never builds the app and never polls GitHub. Only a merge to `main` deploys.
@@ -33,6 +34,10 @@ rootfs. For a few hours a month that is about 1-3 zł.
 Set with `fly secrets set` (never in the repo): `AWS_BEARER_TOKEN_BEDROCK` (Bedrock
 long-term key), `TRANSCRIBE_AWS_ACCESS_KEY_ID` / `TRANSCRIBE_AWS_SECRET_ACCESS_KEY`
 (Transcribe-only IAM user), `GOOGLE_BOOKS_API_KEY`.
+
+`AWS_BEARER_TOKEN_BEDROCK` can also be handed to the deploy job without a Fly login: see
+[secret-transfer.md](secret-transfer.md). The deploy job then waits up to 10 minutes for the
+upload (job timeout 30 minutes) and also sets the marker secret `SECRET_TRANSFER_APPLIED`.
 
 ## Data upload (one-off)
 

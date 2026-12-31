@@ -6,7 +6,7 @@ routes are mounted under `/api` (`app/api/router.py`).
 Since the accounts feature (wave 5) **every `/api/*` route needs a valid session cookie**
 except four public ones: `GET /api/health`, `POST /api/auth/login`, `POST /api/auth/setup`
 and `GET /api/auth/setup/{token}` (plus the read-only `GET /api/auth/config` and the
-cover-fill results `GET /api/cover-fill/status|report`, which hold no plaintext personal data). A request without a session gets `401`. Each person's
+cover-fill results `GET /api/cover-fill/status|report`, which hold no plaintext personal data, and the secret-transfer routes `/api/secret-transfer/*`, which carry only public keys, signed ciphertext and status). A request without a session gets `401`. Each person's
 data (library DB, `books.json`, covers) is a separate folder, resolved per request from the
 session; see [auth.md](auth.md).
 
@@ -288,3 +288,8 @@ Remove a waiting-list entry. **Response:** `204`.
 
 The favourite flag uses the existing book update: `PATCH /api/books/{id}` with
 `{ "favourite": true | false }`. See [favourites.md](favourites.md).
+
+### `/api/secret-transfer/*` (public)
+`GET status`, `GET recipient-key`, `POST payload` (signed and encrypted, once per armed
+transfer) and `GET payload`. Plaintext is never accepted or returned. See
+[secret-transfer.md](secret-transfer.md#endpoints-public-cache-control-no-store).
