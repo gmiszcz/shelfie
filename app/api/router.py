@@ -9,6 +9,7 @@ from app.api.routes import (
     agui,
     auth,
     books,
+    cover_fill,
     covers,
     health,
     preferences,
@@ -26,6 +27,7 @@ api_router.include_router(auth.router)
 api_router.include_router(admin.router)
 api_router.include_router(books.router)
 api_router.include_router(covers.router)
+api_router.include_router(cover_fill.router)
 api_router.include_router(search.router)
 api_router.include_router(stats.router)
 api_router.include_router(ratings.router)

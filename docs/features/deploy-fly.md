@@ -44,7 +44,9 @@ slashes), and unpacked into `/app/data`. No Google Books call is made by this.
 ## Scheduled work
 
 There is no timer on Fly. The watched-series check runs when someone opens the app and
-the last check is older than 24 h (see series-tracking.md). The laptop Kiro Crew jobs
+the last check is older than 24 h (see series-tracking.md). The cover-fill job
+(`COVER_FILL_ENABLED`, see covers.md) starts 30 s after each boot and continues where it
+stopped; any request (e.g. `GET /api/cover-fill/status`) wakes the machine so it can go on. The laptop Kiro Crew jobs
 (series 09:30, backup 03:15) act on the laptop copy only.
 
 ## Notes

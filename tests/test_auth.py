@@ -125,6 +125,9 @@ def _protected_routes() -> list[tuple[str, str]]:
     public = {
         ("GET", "/api/health"),
         ("GET", "/api/auth/config"),
+        # Cover-fill results: aggregate counts and an encrypted report (see covers.md).
+        ("GET", "/api/cover-fill/status"),
+        ("GET", "/api/cover-fill/report"),
         ("POST", "/api/auth/login"),
         ("POST", "/api/auth/setup"),
     }

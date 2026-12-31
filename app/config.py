@@ -88,6 +88,20 @@ class Settings(BaseSettings):
     # start with an empty library.
     registration_enabled: bool = True
 
+    # --- Production cover-fill job (see docs/features/covers.md) ---
+    # Off by default (tests, local dev). fly.toml turns it on for one account.
+    cover_fill_enabled: bool = False
+    cover_fill_email: str | None = None
+    # Wait this long after startup before the first request, so startup and the first
+    # health checks never compete with the job.
+    cover_fill_start_delay_s: float = Field(default=30.0, ge=0)
+    # Google Books API calls the job may make per UTC day (the app's own budget is separate).
+    cover_fill_google_daily_calls: int = Field(default=400, ge=0)
+    # Job state, aggregate status, encrypted report and pre-write backups.
+    cover_fill_dir: str = "data/cover-fill"
+    # RSA public key the detailed report is encrypted to (public; reporting only).
+    cover_report_public_key_path: str = "app/resources/cover_report_public.pem"
+
     # Permissive by default for local dev (Vite on :5173 -> API on :8000).
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
 
@@ -152,6 +166,14 @@ class Settings(BaseSettings):
     @property
     def web_cache_path(self) -> Path:
         return resolve_path(self.web_cache_dir)
+
+    @property
+    def cover_fill_path(self) -> Path:
+        return resolve_path(self.cover_fill_dir)
+
+    @property
+    def cover_report_public_key_file(self) -> Path:
+        return resolve_path(self.cover_report_public_key_path)
 
     @property
     def static_path(self) -> Path:

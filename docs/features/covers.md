@@ -127,3 +127,84 @@ just fix-series --root E:\WebDev\shelfie --dry-run --scan
 
 Some Polish editions have no cover on their own Google volume, while another edition of the same work does. `just map-google-covers` searches Google Books by title (plus the first part of the subtitle) and author, accepts a hit when every significant title word matches and the author surname is a close spelling (e.g. Machanienko / Mahanenko), and with `--apply` attaches the cover through `scripts/attach_cover.py` (image verified, stored in `data/covers/`, JSON + DB updated, comparisons untouched). It stops on HTTP 429, the Google Books daily quota.
 
+
+## Production job: cover fill on Fly
+
+The scripts above edit a local checkout. Production keeps each library in
+`/app/data/users/<id>/` on the Fly volume, and nobody can run a script there, so the same work
+runs as a background job inside the server (`app/services/cover_fill.py`, sources in
+`app/integrations/cover_sources.py`).
+
+```mermaid
+flowchart LR
+  boot[server boot] -->|30 s delay| job[cover-fill thread]
+  job -->|read empty cover_url| db[(users/id/shelfie.sqlite)]
+  job --> src[Google Books / Open Library / taniaksiazka CDN / lubimyczytac]
+  src -->|verified image| store[users/id/covers/]
+  job -->|conditional UPDATE| db
+  job -->|fill empty record| json[users/id/books.json]
+  job --> state[data/cover-fill/state.json]
+  job --> status[status.json: counts] --> s1[GET /api/cover-fill/status]
+  job --> report[report.enc.json: RSA+AES] --> s2[GET /api/cover-fill/report]
+```
+
+**Turning it on.** `fly.toml` sets `COVER_FILL_ENABLED=true` and `COVER_FILL_EMAIL` (the owner's
+account). The e-mail is resolved to a user id in `auth.sqlite` and only that user's folder is
+opened. Other settings: `COVER_FILL_START_DELAY_S` (30), `COVER_FILL_GOOGLE_DAILY_CALLS` (400),
+`COVER_FILL_DIR` (`data/cover-fill`).
+
+**Startup and idle stops.** The job runs on a daemon thread that waits 30 s after boot, so it
+never delays startup or the health check. Every book's result is saved to
+`data/cover-fill/state.json` straight away. When Fly stops the idle machine, the next boot
+continues with the books not checked yet. A cover write is recorded as `pending_write` before
+the DB update and is finished or undone on the next boot.
+
+**Which books.** Every row of the user's SQLite `books` table whose `cover_url` is empty (the
+whole table, no paging). A book whose cover is set, by the job or by the person, is never
+touched again.
+
+**Sources and matching.** All matches are book-specific; uncertain matches are skipped:
+
+| Order | Source | Accepted when |
+|---|---|---|
+| 1 | Google Books API `isbn:` | the item lists the book's ISBN-13/10 |
+| 2 | Google Books volume by the book's own volume id | the volume has an image |
+| 3 | Open Library covers by ISBN (`?default=false`) | an image exists for that ISBN |
+| 4 | taniaksiazka.pl CDN `large-x2/<MD5(isbn13)[:3]>/<isbn13>.webp` | the file exists (ISBN-exact; no search page, the shop's `robots.txt` disallows `/Szukaj/*`) |
+| 5 | lubimyczytac.pl search + book page | `books:isbn` equals the ISBN, or (title mode) `og:title` equals the exact title and author |
+| 6 | Google Books `intitle:`/`inauthor:` with the book's language | exact title+subtitle, author surname and language |
+| 7 | Open Library search | exact title+subtitle, author surname and language |
+
+Title mode (5-7) is off for a book whose title is only its series name, and for two books with
+the same title and author, because the volume cannot be confirmed. ISBN sources come first, so
+the owned (usually Polish) edition wins.
+
+**Image checks.** HTTP 200, JPEG/PNG/WebP magic bytes, 2 KB-5 MB, at least 100x140 px and a
+height/width ratio of 1.0-2.2. That rejects Google's 128x170 "image not available" PNG and the
+shops' 404 placeholders. Bytes already used for another book are treated as a generic image and
+rejected.
+
+**Writes.** A backup of the user's SQLite (online backup API) and `books.json` goes to
+`data/cover-fill/backup-<timestamp>/` before the first write. The cover is stored with the
+upload code (`save_cover`, user's `covers/`), then
+`UPDATE books SET cover_url = ? ... WHERE id = ? AND (cover_url IS NULL OR TRIM(cover_url) = '')`.
+If the person set a cover meanwhile, no row matches, the file is deleted and the book is
+counted as `skipped_concurrent`. `books.json` gets the same URL only where its record is
+empty. Ratings, comparisons and reading data are not written; the comparison count is
+checked before and after.
+
+**Rate limits.** Requests are spaced per host (lubimyczytac 5 s, others 0.5-1 s) and back off on
+429/503 with `Retry-After`. A host that keeps refusing is skipped for the session and its books
+are retried on a later boot (up to 4 times). Google calls are capped per UTC day; books that
+only wait for the Google quota are retried the next day without counting an attempt. The
+Google key is sent in the `X-Goog-Api-Key` header, and httpx request logging is lowered to
+WARNING while the job is enabled, so neither the key nor book titles reach the log.
+
+**Results.** `GET /api/cover-fill/status` returns aggregate counts only.
+`GET /api/cover-fill/report` returns the full list (remaining: title, author, reason; filled:
+title, source) encrypted to `app/resources/cover_report_public.pem` (RSA-OAEP-SHA256 wrapping an
+AES-256-GCM key, `app/services/report_crypto.py`). Only the holder of the matching private key,
+which is not in the repository or on the server, can read it.
+
+**Re-running.** The job checks each book once per `JOB_VERSION`. Raise it in
+`app/services/cover_fill.py` to re-check every remaining book, e.g. after adding a source.
