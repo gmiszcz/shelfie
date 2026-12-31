@@ -164,12 +164,12 @@ export function Favourites() {
 
       {!loading && total === 0 ? (
         <div className="empty-state">
-          <i className="pi pi-heart" style={{ fontSize: '2.5rem' }} />
+          <i className="pi pi-heart" style={{ fontSize: 'var(--fs-xl)' }} />
           <p>No favourites yet. Tap the heart on a book to add it here.</p>
         </div>
       ) : !loading && shown === 0 ? (
         <div className="empty-state">
-          <i className="pi pi-filter-slash" style={{ fontSize: '2.5rem' }} />
+          <i className="pi pi-filter-slash" style={{ fontSize: 'var(--fs-xl)' }} />
           <p>No favourites match the current filter.</p>
         </div>
       ) : (

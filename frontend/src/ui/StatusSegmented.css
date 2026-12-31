@@ -16,7 +16,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 0;
   min-height: var(--touch-target);
   padding: var(--small-padding);
   border: 1px solid transparent;
@@ -24,8 +24,8 @@
   background: transparent;
   color: var(--app-text-muted);
   font: inherit;
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-size: var(--fs-sm);
+  font-weight: 600;
   cursor: pointer;
   transition:
     background 0.15s ease,
@@ -33,7 +33,7 @@
     border-color 0.15s ease;
 }
 .ui-status-seg-item .pi {
-  font-size: 1rem;
+  font-size: var(--fs-md);
 }
 .ui-status-seg-item:hover:not(.is-on) {
   color: var(--app-text);

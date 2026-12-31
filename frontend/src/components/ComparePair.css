@@ -38,13 +38,13 @@
 
 .compare-title {
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: var(--fs-md);
   line-height: 1.25;
 }
 
 .compare-authors {
   color: var(--app-text-muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-md);
 }
 
 .compare-stats {
@@ -73,7 +73,7 @@
 
 .compare-hint {
   color: var(--app-text-muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .compare-hint kbd {
@@ -116,7 +116,7 @@
   }
 
   .compare-card .compare-title {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;
@@ -125,7 +125,7 @@
   }
 
   .compare-card .compare-authors {
-    font-size: 0.72rem;
+    font-size: var(--fs-sm);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -134,22 +134,22 @@
   .compare-stats {
     gap: var(--small-padding);
     flex-wrap: wrap;
-    font-size: 0.75rem;
+    font-size: var(--fs-sm);
   }
 
   .compare-stats .half-star-star {
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
   }
 
   .compare-card .compare-pick.p-button {
     min-height: var(--touch-target);
     padding: var(--small-padding) var(--small-gap);
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
   }
 
   .compare-tie .p-button {
     padding: var(--small-padding) var(--big-padding);
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
   }
 
   .compare-pick.p-button .p-button-icon {

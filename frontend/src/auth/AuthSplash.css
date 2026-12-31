@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   gap: var(--small-gap);
-  font-size: 1.6rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--app-text);
@@ -20,7 +20,7 @@
 
 .auth-splash-brand i {
   color: var(--app-accent);
-  font-size: 1.7rem;
+  font-size: var(--fs-xl);
 }
 
 /* A thin track with a traveling highlight — calmer than a spinner. */

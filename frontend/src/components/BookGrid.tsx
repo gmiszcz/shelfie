@@ -32,7 +32,7 @@ export function BookGrid({ books, loading, onOpen, onToggleFavourite, anchor }: 
   if (books.length === 0) {
     return (
       <div className="empty-state">
-        <i className="pi pi-book" style={{ fontSize: '2.5rem' }} />
+        <i className="pi pi-book" style={{ fontSize: 'var(--fs-xl)' }} />
         <p>Your library is empty. Search Google Books to add your first book.</p>
       </div>
     );

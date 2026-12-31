@@ -7,7 +7,7 @@
 }
 
 .ui-progress-label {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   color: var(--app-text-muted);
 }
 
