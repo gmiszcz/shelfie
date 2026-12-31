@@ -325,7 +325,7 @@ export function Stats() {
           <PlotChart option={chartOption} height={360} />
         ) : (
           <div className="empty-state">
-            <i className="pi pi-chart-bar" style={{ fontSize: 'var(--fs-xl)' }} />
+            <i className="pi pi-chart-bar" style={{ fontSize: '2.5rem' }} />
             <p>No finished books in this range.</p>
           </div>
         )}

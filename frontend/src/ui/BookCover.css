@@ -1,6 +1,6 @@
 /* Shared book cover. 2:3 poster box; sizes are presets, spacing is not used here. */
 .ui-cover {
-  --ui-cover-icon: var(--fs-lg);
+  --ui-cover-icon: 2rem;
   aspect-ratio: 2 / 3;
   flex-shrink: 0;
   display: flex;
@@ -34,7 +34,7 @@
 .ui-cover--compare {
   height: min(340px, 50vh);
   align-self: center;
-  --ui-cover-icon: var(--fs-xl);
+  --ui-cover-icon: 2.5rem;
 }
 
 .ui-cover--compare > img {

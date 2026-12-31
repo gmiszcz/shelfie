@@ -22,7 +22,7 @@
   display: flex;
   align-items: center;
   gap: var(--small-gap);
-  font-size: var(--fs-lg);
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--app-text);
@@ -30,7 +30,7 @@
 
 .ui-authscreen-brand i {
   color: var(--app-accent);
-  font-size: var(--fs-lg);
+  font-size: 1.4rem;
 }
 
 .ui-authcard {
@@ -53,7 +53,7 @@
 
 .ui-authcard-title {
   margin: 0;
-  font-size: var(--fs-lg);
+  font-size: 1.4rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--app-text);
@@ -62,13 +62,13 @@
 .ui-authcard-subtitle {
   margin: 0;
   color: var(--app-text-muted);
-  font-size: var(--fs-md);
+  font-size: 0.92rem;
   line-height: 1.5;
 }
 
 .ui-authscreen-footer {
   color: var(--app-text-muted);
-  font-size: var(--fs-sm);
+  font-size: 0.85rem;
   text-align: center;
   line-height: 1.5;
 }
@@ -77,7 +77,7 @@
   .ui-authscreen {
     padding: var(--big-padding);
     align-items: flex-start;
-    padding-top: var(--space-5);
+    padding-top: 2.5rem;
   }
   .ui-authcard {
     padding: var(--content-padding);
@@ -98,7 +98,7 @@
 }
 
 .ui-authfield-label {
-  font-size: var(--fs-sm);
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--app-text);
   letter-spacing: -0.01em;
@@ -109,7 +109,7 @@
   min-height: var(--touch-target);
   padding: var(--default-padding) var(--big-padding);
   font: inherit;
-  font-size: var(--fs-md);
+  font-size: 0.95rem;
   color: var(--app-text);
   background: var(--app-surface);
   border: 1px solid var(--app-border-strong);
@@ -145,7 +145,7 @@
 
 .ui-authfield-hint {
   margin: 0;
-  font-size: var(--fs-sm);
+  font-size: 0.78rem;
   color: var(--app-text-muted);
   line-height: 1.45;
 }
@@ -164,12 +164,12 @@
   gap: var(--small-gap);
   padding: var(--default-padding) var(--big-padding);
   border-radius: var(--radius-md);
-  font-size: var(--fs-md);
+  font-size: 0.88rem;
   line-height: 1.45;
 }
 
 .ui-authmsg i {
-  margin-top: 0;
+  margin-top: 0.1rem;
   flex: none;
 }
 

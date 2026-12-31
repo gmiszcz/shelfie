@@ -18,7 +18,7 @@
   align-items: center;
   gap: var(--small-gap);
   margin: 0;
-  font-size: var(--fs-lg);
+  font-size: 1.25rem;
 }
 
 .favourites-title i {
@@ -27,7 +27,7 @@
 
 .favourites-count {
   color: var(--app-text-muted);
-  font-size: var(--fs-md);
+  font-size: 0.9rem;
   margin-left: auto;
 }
 

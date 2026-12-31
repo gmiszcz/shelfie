@@ -26,8 +26,8 @@
   border-radius: var(--radius-pill);
   background: var(--app-surface);
   color: var(--app-text);
-  font-size: var(--fs-sm);
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
   transition:
@@ -61,7 +61,7 @@
   border-radius: var(--radius-pill);
   background: var(--accent-grey-soft);
   color: var(--accent-grey-text);
-  font-size: var(--fs-sm);
+  font-size: 0.72rem;
   font-weight: 700;
 }
 

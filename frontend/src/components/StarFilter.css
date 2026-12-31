@@ -15,7 +15,7 @@
   background: var(--app-surface-2);
   color: var(--app-text-muted);
   cursor: pointer;
-  font-size: var(--fs-sm);
+  font-size: 0.85rem;
   line-height: 1.4;
   white-space: nowrap;
   flex: 0 0 auto;
@@ -30,7 +30,7 @@
 }
 
 .star-filter-chip .pi-star-fill {
-  font-size: var(--fs-sm);
+  font-size: 0.75rem;
   color: var(--app-accent);
 }
 
@@ -74,9 +74,9 @@
   }
   .star-filter-chip {
     padding: var(--small-padding) var(--default-padding);
-    font-size: var(--fs-sm);
+    font-size: 0.8rem;
   }
   .star-filter-chip .pi-star-fill {
-    font-size: var(--fs-sm);
+    font-size: 0.68rem;
   }
 }
