@@ -43,11 +43,11 @@
 }
 
 .sab-candidate-title {
-  font-size: 0.9rem;
+  font-size: var(--fs-md);
 }
 
 .sab-candidate-meta {
-  font-size: 0.78rem;
+  font-size: var(--fs-sm);
   color: var(--app-text-muted);
 }
 
@@ -71,7 +71,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--small-gap);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   cursor: pointer;
 }
 

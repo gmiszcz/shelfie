@@ -18,7 +18,7 @@
   align-items: center;
   gap: var(--small-gap);
   margin: 0;
-  font-size: 1.25rem;
+  font-size: var(--fs-lg);
 }
 
 .series-title i {
@@ -35,13 +35,13 @@
   border-radius: 999px;
   background: #e5484d;
   color: #fff;
-  font-size: 0.78rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
 }
 
 .series-count {
   color: var(--app-text-muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-md);
   margin-left: auto;
 }
 
@@ -86,7 +86,7 @@
   display: flex;
   align-items: center;
   gap: var(--small-gap);
-  font-size: 0.9rem;
+  font-size: var(--fs-md);
 }
 
 .series-alert-detail {
@@ -139,7 +139,7 @@
   align-items: center;
   gap: var(--small-gap);
   margin: 0;
-  font-size: 1.05rem;
+  font-size: var(--fs-md);
   padding-bottom: var(--small-padding);
   border-bottom: 1px solid var(--app-border);
 }
@@ -154,14 +154,14 @@
   border-radius: 999px;
   background: var(--app-surface-2);
   color: var(--app-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 
 .series-section-hint {
   margin: 0;
   color: var(--app-text-muted);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
 }
 
 .series-grid {
@@ -173,7 +173,7 @@
 /* Waiting list. */
 .series-waiting-empty {
   color: var(--app-text-muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-md);
 }
 
 .series-waiting-list {
@@ -226,20 +226,20 @@
   background: var(--app-accent-soft);
   color: var(--app-accent);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
 }
 .series-waiting-date {
   display: inline-flex;
   align-items: center;
   gap: var(--small-padding);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--app-text);
   white-space: nowrap;
 }
 .series-waiting-date .pi {
-  font-size: 0.75rem;
+  font-size: var(--fs-sm);
   color: var(--app-accent);
 }
 .series-waiting-date.none {
@@ -249,7 +249,7 @@
 
 .series-waiting-meta {
   color: var(--app-text-muted);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -273,7 +273,7 @@
 }
 
 .series-waiting-src i {
-  font-size: 0.9rem;
+  font-size: var(--fs-md);
 }
 
 /* Mobile: series cards go full width. */

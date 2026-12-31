@@ -413,7 +413,7 @@ export function Ranking() {
             </div>
           ) : ratedBooks.length < 2 ? (
             <div className="empty-state">
-              <i className="pi pi-sort-amount-down" style={{ fontSize: '2.5rem' }} />
+              <i className="pi pi-sort-amount-down" style={{ fontSize: 'var(--fs-xl)' }} />
               <p>Rate at least two books with stars to start comparing them.</p>
             </div>
           ) : pair ? (

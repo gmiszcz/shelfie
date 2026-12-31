@@ -18,7 +18,7 @@
 .sed-section-title {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: var(--label-size);
+  font-size: var(--fs-sm);
   letter-spacing: var(--label-tracking);
   text-transform: uppercase;
   color: var(--app-text-muted);
@@ -38,7 +38,7 @@
 }
 
 .sed-field > span {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--app-text-muted);
 }
 
@@ -48,7 +48,7 @@
 
 .sed-hint {
   color: var(--app-text-faint);
-  font-size: 0.75rem;
+  font-size: var(--fs-sm);
 }
 
 .sed-books {
@@ -76,7 +76,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.9rem;
+  font-size: var(--fs-md);
 }
 
 .sed-book-vol {
@@ -87,7 +87,7 @@
 .sed-empty {
   margin: 0;
   color: var(--app-text-muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .sed-candidates {
@@ -125,11 +125,11 @@
 }
 
 .sed-candidate-title {
-  font-size: 0.9rem;
+  font-size: var(--fs-md);
 }
 
 .sed-candidate-meta {
-  font-size: 0.78rem;
+  font-size: var(--fs-sm);
   color: var(--app-text-muted);
 }
 
