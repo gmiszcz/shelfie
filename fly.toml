@@ -1,6 +1,7 @@
 # Fly.io deployment for Shelfie. See docs/features/deploy-fly.md.
 # Secrets (never in this file): fly secrets set AWS_BEARER_TOKEN_BEDROCK=... \
 #   TRANSCRIBE_AWS_ACCESS_KEY_ID=... TRANSCRIBE_AWS_SECRET_ACCESS_KEY=... GOOGLE_BOOKS_API_KEY=...
+# AWS_BEARER_TOKEN_BEDROCK can also come from the deploy job: docs/features/secret-transfer.md.
 
 app = "mybooks"
 primary_region = "fra"

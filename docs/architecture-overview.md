@@ -30,6 +30,7 @@ deployed on Fly.io (app `mybooks`).
 | **Assistant (strands-compose on Bedrock, AG-UI)** | Answers and manages library **data** with server tools (human-in-the-loop for destructive/wide changes) and drives the on-screen UI with browser tools |
 | **AWS Transcribe** | Streaming speech-to-text for voice input |
 | **Cover-fill job** | Background thread (off unless `COVER_FILL_ENABLED`) that fills missing covers for one account from ISBN-exact sources, resumable across Fly idle stops; see [features/covers.md](features/covers.md#production-job-cover-fill-on-fly) |
+| **Secret transfer** | One-time hand-over of `AWS_BEARER_TOKEN_BEDROCK` to the deploy job, which sets it as a Fly secret; the app only relays a signed, encrypted payload (`/api/secret-transfer/*`) and checks Bedrock once after it is applied; see [features/secret-transfer.md](features/secret-transfer.md) |
 | **Persistence** | SQLite per user (file volume `/app/data`), plus each user's `books.json` and covers |
 
 ## Request / protocol map

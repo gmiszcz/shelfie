@@ -128,6 +128,10 @@ def _protected_routes() -> list[tuple[str, str]]:
         # Cover-fill results: aggregate counts and an encrypted report (see covers.md).
         ("GET", "/api/cover-fill/status"),
         ("GET", "/api/cover-fill/report"),
+        # One-time secret hand-over: public key, encrypted payload, status (secret-transfer.md).
+        ("GET", "/api/secret-transfer/status"),
+        ("GET", "/api/secret-transfer/recipient-key"),
+        ("GET", "/api/secret-transfer/payload"),
         ("POST", "/api/auth/login"),
         ("POST", "/api/auth/setup"),
     }

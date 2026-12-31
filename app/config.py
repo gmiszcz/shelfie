@@ -102,8 +102,36 @@ class Settings(BaseSettings):
     # RSA public key the detailed report is encrypted to (public; reporting only).
     cover_report_public_key_path: str = "app/resources/cover_report_public.pem"
 
+    # --- One-time secret hand-over (see docs/features/secret-transfer.md) ---
+    # Set only by the deploy job (`flyctl deploy --env`) while a transfer is armed: a
+    # per-run id, the job's one-run RSA public key (base64 DER) and a unix expiry.
+    secret_transfer_id: str | None = None
+    secret_transfer_pubkey: str | None = None
+    secret_transfer_expires: int | None = None
+    # Fly secret the deploy job sets together with the transferred secret; equal to
+    # secret_transfer_id once that transfer is applied (disarms it, triggers the check).
+    secret_transfer_applied: str | None = None
+    # Must match the payload's "app" claim.
+    secret_transfer_app: str = "mybooks"
+    secret_transfer_dir: str = "data/secret-transfer"
+    # Uploads must be signed by the holder of this key's private half (the reporting key).
+    secret_transfer_signer_key_path: str = "app/resources/cover_report_public.pem"
+
     # Permissive by default for local dev (Vite on :5173 -> API on :8000).
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
+
+    @field_validator(
+        "secret_transfer_id",
+        "secret_transfer_pubkey",
+        "secret_transfer_expires",
+        "secret_transfer_applied",
+        mode="before",
+    )
+    @classmethod
+    def blank_transfer_to_none(cls, value: object) -> object:
+        if isinstance(value, str) and value.strip() == "":
+            return None
+        return value
 
     @field_validator("google_books_api_key", mode="before")
     @classmethod
@@ -174,6 +202,14 @@ class Settings(BaseSettings):
     @property
     def cover_report_public_key_file(self) -> Path:
         return resolve_path(self.cover_report_public_key_path)
+
+    @property
+    def secret_transfer_path(self) -> Path:
+        return resolve_path(self.secret_transfer_dir)
+
+    @property
+    def secret_transfer_signer_key_file(self) -> Path:
+        return resolve_path(self.secret_transfer_signer_key_path)
 
     @property
     def static_path(self) -> Path:

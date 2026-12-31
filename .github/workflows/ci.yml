@@ -140,7 +140,8 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     needs: [docker]
-    timeout-minutes: 15
+    # Up to 10 min waiting for a secret-transfer upload plus the deploy and the check.
+    timeout-minutes: 30
     environment: production
     concurrency:
       group: fly-deploy
@@ -150,8 +151,13 @@ jobs:
     env:
       FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
       FLY_APP: mybooks
+      # One-time hand-over of AWS_BEARER_TOKEN_BEDROCK (docs/features/secret-transfer.md).
+      # While this request is not applied and verified on the app, the deploy arms a
+      # transfer and waits for the signed, encrypted upload. Empty = plain deploy. Use a
+      # new value to rotate the secret again.
+      SECRET_TRANSFER_REQUEST: bedrock-przepisnik-1
     steps:
-      - name: Checkout code (for fly.toml)
+      - name: Checkout code (fly.toml, transfer script, signer public key)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
@@ -159,5 +165,22 @@ jobs:
       - name: Set up flyctl
         uses: superfly/flyctl-actions/setup-flyctl@ed8efb33836e8b2096c7fd3ba1c8afe303ebbff1 # v1.6
 
-      - name: Deploy the image
-        run: flyctl deploy --app "${FLY_APP}" --image "ghcr.io/gmiszcz/shelfie:${GITHUB_SHA}" --ha=false --yes
+      - name: Install uv
+        uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
+        with:
+          version: 0.8.20
+
+      - name: Install the locked Python dependencies
+        run: |
+          uv python install 3.12
+          uv sync --locked
+
+      - name: Deploy the image (and receive the Bedrock token if requested)
+        # The key for the transfer lives only inside this step's process. The token is
+        # masked before anything else runs and reaches flyctl on stdin only.
+        run: >-
+          uv run --no-sync python -m scripts.secret_transfer_deploy
+          --app "${FLY_APP}"
+          --image "ghcr.io/gmiszcz/shelfie:${GITHUB_SHA}"
+          --base-url "https://${FLY_APP}.fly.dev"
+          --wait 600
