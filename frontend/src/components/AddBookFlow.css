@@ -23,7 +23,7 @@
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 .add-book-fab .pi {
-  font-size: 1.35rem;
+  font-size: var(--fs-lg);
 }
 .add-book-fab:hover {
   filter: brightness(1.08);

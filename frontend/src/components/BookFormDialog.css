@@ -26,7 +26,7 @@
 }
 
 .bf-field > label {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--app-text-muted);
 }
 
@@ -51,7 +51,7 @@
 
 .bf-insights-meta {
   color: var(--app-text-muted);
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
 }
 
 @media (max-width: 640px) {

@@ -6,6 +6,7 @@ import { useAgentAnchor } from '../agent-ui';
 import { BookDetailDialog } from '../components/BookDetailDialog';
 import { BookFormDialog } from '../components/BookFormDialog';
 import { BookGrid } from '../components/BookGrid';
+import { LibraryHero } from '../components/LibraryHero';
 import { addBookStore, useAddBookState } from '../components/AddBookFlow';
 import { StarFilter, boundsForStarBucket } from '../components/StarFilter';
 import type { ScoreBounds, StarBucket } from '../components/StarFilter';
@@ -419,6 +420,8 @@ export function Library() {
     <>
       <Toast ref={toast} position="bottom-right" />
 
+      <LibraryHero books={books} loading={loading} onOpen={setSelected} />
+
       <div className="library-toolbar">
         <div className="library-toolbar-actions">
           <span className="library-count">{countLabel}</span>
@@ -462,7 +465,7 @@ export function Library() {
 
       {!loading && shown === 0 && total > 0 ? (
         <div className="empty-state">
-          <i className="pi pi-filter-slash" style={{ fontSize: '2.5rem' }} />
+          <i className="pi pi-filter-slash" style={{ fontSize: 'var(--fs-xl)' }} />
           <p>No books match the current filter.</p>
         </div>
       ) : (

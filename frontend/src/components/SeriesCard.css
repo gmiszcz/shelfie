@@ -32,18 +32,18 @@
 
 .series-card-title h3 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: var(--fs-md);
   line-height: 1.25;
 }
 
 .series-card-author {
   color: var(--app-text-muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .series-card-aliases {
   color: var(--app-text-muted);
-  font-size: 0.78rem;
+  font-size: var(--fs-sm);
   font-style: italic;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -90,7 +90,7 @@
 }
 
 .series-vol-num {
-  font-size: 0.72rem;
+  font-size: var(--fs-sm);
   color: var(--app-text-muted);
 }
 
@@ -98,7 +98,7 @@
   position: absolute;
   top: var(--small-padding);
   right: var(--small-padding);
-  font-size: 0.7rem;
+  font-size: var(--fs-sm);
   color: #fff;
   background: var(--app-accent);
   border-radius: 50%;
@@ -114,7 +114,7 @@
 
 .series-card-missing-label {
   color: var(--app-text-muted);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
 }
 
 .series-card-missing-list {
@@ -144,7 +144,7 @@
   align-items: center;
   gap: var(--small-gap);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: var(--fs-md);
 }
 
 .series-card-lang {
@@ -156,7 +156,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--small-gap);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--app-text);
 }
 
@@ -171,7 +171,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--small-gap);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--app-text-muted);
 }
 
@@ -189,11 +189,11 @@
 
 .series-card-checked {
   color: var(--app-text-muted);
-  font-size: 0.78rem;
+  font-size: var(--fs-sm);
 }
 
 .series-card-notes {
   margin: 0;
   color: var(--app-text-muted);
-  font-size: 0.78rem;
+  font-size: var(--fs-sm);
 }

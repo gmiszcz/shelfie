@@ -89,7 +89,7 @@
 .mic-button i {
   position: relative;
   z-index: 1;
-  font-size: 1.05rem;
+  font-size: var(--fs-md);
 }
 
 /* Recording: red button, and the ring becomes a live glow. */
@@ -201,7 +201,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--small-gap);
-  font-size: 0.7rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -218,7 +218,7 @@
 
 .mic-caption-text {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--fs-md);
   line-height: 1.4;
   overflow-wrap: break-word;
   word-break: normal;
@@ -255,7 +255,7 @@
   width: max-content;
   max-width: min(16rem, calc(100vw - 2rem));
   padding: var(--small-padding) var(--default-padding);
-  font-size: 0.76rem;
+  font-size: var(--fs-sm);
   color: #e5484d;
   background: color-mix(in srgb, #e5484d 10%, var(--app-surface-2));
   border: 1px solid #e5484d;

@@ -95,6 +95,7 @@ const TAB_ANCHORS: Record<string, string[]> = {
     'library.tag',
     'library.series',
     'library.author',
+    'library.hero',
   ],
   favourites: ['favourites.search', 'favourites.books'],
   stats: ['stats.period', 'stats.group', 'stats.metric', 'stats.tableSearch'],
