@@ -34,7 +34,7 @@
 }
 
 .ui-fav i {
-  font-size: var(--fs-md);
+  font-size: 1.1rem;
 }
 
 /* Overlay variant: a translucent chip pinned to the top-right of a cover. */

@@ -27,7 +27,7 @@
 .ui-search-icon {
   position: absolute;
   left: var(--big-padding);
-  font-size: var(--fs-md);
+  font-size: 1rem;
   color: var(--app-text-muted);
   pointer-events: none;
 }

@@ -57,7 +57,7 @@ export function PlotChart({ option, height = 350, title }: Props) {
           label: {
             show: true,
             position: hasStacked ? 'inside' : 'top',
-            fontSize: 13,
+            fontSize: hasStacked ? 10 : 11,
             color: hasStacked ? '#fff' : text,
             // Remove the default shadow/stroke — visible and ugly in dark mode.
             textShadowColor: 'transparent',
@@ -87,7 +87,7 @@ export function PlotChart({ option, height = 350, title }: Props) {
     };
 
     if (title) {
-      base.title = { text: title, textStyle: { color: text, fontSize: 16 } };
+      base.title = { text: title, textStyle: { color: text, fontSize: 14 } };
     } else {
       delete base.title;
     }

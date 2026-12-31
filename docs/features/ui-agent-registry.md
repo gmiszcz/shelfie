@@ -92,7 +92,6 @@ or period never lands in a free-text search box:
 | `library.publishedYear` | `published_date` year |
 | `library.status` | reading status |
 | `library.shelf` / `library.tag` / `library.series` / `library.author` | shelf / tag / series / author — options derived from the data |
-| `library.hero` | button — the "Currently reading" hero; action `open` opens that book |
 | `library.filter` (`apply`/`clear`) | multi-facet apply, incl. `finished_from`/`finished_to` date range |
 | `library.starFilter` | whole-star band |
 

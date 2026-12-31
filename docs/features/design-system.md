@@ -15,46 +15,16 @@ their own chrome.
 All spacing, radius, elevation, type and colour come from CSS variables. Never hardcode a
 `rem`/`px` for spacing, and never use `margin` for sibling spacing — use flex/grid `gap`.
 
-### Spacing (single source of truth) — strict 8-point grid
-
-Every `padding`, `margin` and `gap` is `0` or a `--space-N` step (N × 8px, `--space-1` …
-`--space-16`). The legacy aliases map onto the grid:
+### Spacing (single source of truth)
 
 | Variable | Value | Use |
 |---|---|---|
-| `--small-padding` / `--default-padding` | 8px | control padding |
-| `--big-padding` | 16px | section padding |
-| `--content-padding` / `--panel-padding` | 24px | dialog / panel inset |
-| `--small-gap` / `--default-gap` / `--big-gap` | 8 / 16 / 24px | gaps between items / cards / sections |
-
-### Typography — exactly four sizes
-
-| Variable | Value | Use |
-|---|---|---|
-| `--fs-sm` | 13px | meta, labels, chips, tab labels |
-| `--fs-md` | 16px | body text, controls, inputs |
-| `--fs-lg` | 20px | card / section headings, secondary KPIs, icons |
-| `--fs-xl` | 32px | the ONE most important item per screen (hero book title, dialog title, first KPI, login title) |
-
-Weights: `--fw-regular` 400, `--fw-semibold` 600, `--fw-bold` 700 only.
-
-### Layered glass and ambient light
-
-Floating cards (`.ui-panel`, `.book-card`, toolbar, dialogs, sidebar, bottom tab bar, auth
-card) are translucent (`--app-surface` ≈ 72% opaque) with `backdrop-filter: var(--glass-blur)`.
-The translucent surfaces are only switched on inside `@supports (backdrop-filter …)`; other
-browsers keep the opaque surfaces, so contrast never depends on the blur. Dialogs use a
-denser (≈90%) glass for long text. `--ambient-rgb` (set by the Library hero from the current
-book's cover, hashed-title fallback, indigo default) tints the body background, panel
-shadows and the glow on primary buttons. The top bar and the phone tab bar put their blur on
-a `::before` layer, because a filter on the bar would trap its `position: fixed` child.
-
-### Library hero (`components/LibraryHero.tsx`)
-
-A full-bleed band at the top of the Library: the most recently started `reading` book
-(cover, title at `--fs-xl`, author, pages progress, "also reading"), or the library size
-when nothing is in progress. Tapping it opens the book (agent anchor `library.hero`, action
-`open`). The search toolbar floats over its bottom edge.
+| `--small-padding` | 0.25rem | tiny control padding |
+| `--default-padding` | 0.5rem | default padding |
+| `--big-padding` | 1rem | section padding |
+| `--content-padding` | 1.5rem | dialog / content padding |
+| `--panel-padding` | 1.75rem | **panel inset** (the generous dashboard feel) |
+| `--small-gap` / `--default-gap` / `--big-gap` | 0.5 / 1 / 1.5rem | gaps between items / cards / sections |
 
 ### Radius
 
