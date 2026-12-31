@@ -20,7 +20,7 @@ from app.api.router import api_router
 from app.authdb import init_auth_db
 from app.config import Settings, get_settings
 from app.logging_config import configure_logging
-from app.services import cover_fill
+from app.services import cover_fill, secret_relay
 
 
 @asynccontextmanager
@@ -34,6 +34,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     # Production cover-fill job (off unless COVER_FILL_ENABLED): a daemon thread that starts
     # after a delay, so it never delays startup or the health check.
     runner = cover_fill.start_background(settings)
+    # One-time secret hand-over: drop stale payloads; after an applied transfer, check
+    # Bedrock once in the background (docs/features/secret-transfer.md).
+    secret_relay.on_startup(settings)
     try:
         yield
     finally:
