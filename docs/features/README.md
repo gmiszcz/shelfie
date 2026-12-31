@@ -12,7 +12,7 @@ real code. Start here.
 | [backup.md](backup.md) | `app/backup.py`: online SQLite backup of `auth.sqlite` + every `data/users/<id>/`, retention, the laptop backup cron. |
 | [chatbot.md](chatbot.md) | The library agent: its read + write tools, human-in-the-loop confirmation, the SSE wire protocol, and the chat widget. |
 | [cli.md](cli.md) | `python -m app.cli`: `users bootstrap/add/setup-link/list`, `series check --all-users`, `backup`, with `just` recipes. |
-| [covers.md](covers.md) | Cover storage and serving (`/api/covers/{name}`), content-addressed filenames, long-lived cache headers. |
+| [covers.md](covers.md) | Cover storage and serving (`/api/covers/{name}`), the cover maintenance scripts, and the production cover-fill job (`app/services/cover_fill.py`) with its public counts and encrypted report (`/api/cover-fill/*`). |
 | [data-cache.md](data-cache.md) | Frontend data cache: TanStack Query + IndexedDB persister, per-user keys, cache clear on logout; backend ETag/304 on `/api/books` and `/api/series`. |
 | [data-pipeline.md](data-pipeline.md) | `books.json` as source of truth, `build-dbase` / `sample`, the full book schema and every field's origin, the one-off CSV conversion history. |
 | [deploy-fly.md](deploy-fly.md) | Fly.io deployment (app `mybooks`): secrets, env, volume + snapshots, auto stop/start, the laptop crons. |

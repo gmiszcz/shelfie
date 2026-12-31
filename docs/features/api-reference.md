@@ -5,7 +5,8 @@ routes are mounted under `/api` (`app/api/router.py`).
 
 Since the accounts feature (wave 5) **every `/api/*` route needs a valid session cookie**
 except four public ones: `GET /api/health`, `POST /api/auth/login`, `POST /api/auth/setup`
-and `GET /api/auth/setup/{token}`. A request without a session gets `401`. Each person's
+and `GET /api/auth/setup/{token}` (plus the read-only `GET /api/auth/config` and the
+cover-fill results `GET /api/cover-fill/status|report`, which hold no plaintext personal data). A request without a session gets `401`. Each person's
 data (library DB, `books.json`, covers) is a separate folder, resolved per request from the
 session; see [auth.md](auth.md).
 
@@ -131,6 +132,18 @@ Upload a cover image (multipart `file`).
 Serve a stored cover. `name` must match `^[0-9a-f]{32}\.(jpg|png|webp)$`.
 **Response:** the image file with a long immutable cache header.
 **Errors:** `404` for a bad name or a missing file.
+
+### `GET /api/cover-fill/status` (public)
+Aggregate counts of the production cover-fill job (no titles, no ids): `state`
+(`not_started` | `running` | `paused` | `waiting_for_sources` | `done` | `error`),
+`total_books`, `missing_before`, `filled`, `remaining`, `not_found`, `pending`,
+`skipped_concurrent`, `filled_by_source`, `backup_taken`, `comparisons_unchanged`.
+See [covers.md](covers.md#production-job-cover-fill-on-fly).
+
+### `GET /api/cover-fill/report` (public)
+The detailed report (remaining books with title, author and reason; filled books with their
+source), encrypted to the reporting RSA key: `{version, alg: "RSA-OAEP-256+A256GCM",
+key_sha256, encrypted_key, nonce, ciphertext, generated_at}`. `404` before the first run.
 
 ## Statistics
 
