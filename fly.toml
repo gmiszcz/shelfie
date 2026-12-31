@@ -20,6 +20,11 @@ primary_region = "fra"
   # credentials on every new client and waits ~2 s for it to time out. Measured: each
   # agent turn went from ~3.4 s to ~1.4 s. Auth uses AWS_BEARER_TOKEN_BEDROCK / static keys.
   AWS_EC2_METADATA_DISABLED = "true"
+  # Background job that finds a verified cover for every cover-less book of ONE account,
+  # resumable across idle stops. Results: GET /api/cover-fill/status (counts only) and
+  # /api/cover-fill/report (encrypted). See docs/features/covers.md.
+  COVER_FILL_ENABLED = "true"
+  COVER_FILL_EMAIL = "patryk.batog@gmail.com"
 
 # Persistent data: auth.sqlite, users/<id>/ (library, books.json, covers), caches.
 [mounts]

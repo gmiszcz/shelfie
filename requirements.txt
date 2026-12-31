@@ -51,7 +51,9 @@ cffi==2.1.1
 click==8.5.1
     # via uvicorn
 cryptography==50.0.2
-    # via pyjwt
+    # via
+    #   pyjwt
+    #   shelfie
 docstring-parser==0.18.0
     # via strands-agents
 fastapi==0.162.0

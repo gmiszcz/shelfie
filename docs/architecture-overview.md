@@ -29,6 +29,7 @@ deployed on Fly.io (app `mybooks`).
 | **Rating engine** | Star rating → latent strength; pairwise "left or right?" sessions; continuous `display_score` |
 | **Assistant (strands-compose on Bedrock, AG-UI)** | Answers and manages library **data** with server tools (human-in-the-loop for destructive/wide changes) and drives the on-screen UI with browser tools |
 | **AWS Transcribe** | Streaming speech-to-text for voice input |
+| **Cover-fill job** | Background thread (off unless `COVER_FILL_ENABLED`) that fills missing covers for one account from ISBN-exact sources, resumable across Fly idle stops; see [features/covers.md](features/covers.md#production-job-cover-fill-on-fly) |
 | **Persistence** | SQLite per user (file volume `/app/data`), plus each user's `books.json` and covers |
 
 ## Request / protocol map

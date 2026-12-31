@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -19,6 +20,7 @@ from app.api.router import api_router
 from app.authdb import init_auth_db
 from app.config import Settings, get_settings
 from app.logging_config import configure_logging
+from app.services import cover_fill
 
 
 @asynccontextmanager
@@ -29,7 +31,14 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     # created on first access (see app.api.deps.current_user). There is no global library.
     settings.data_path.mkdir(parents=True, exist_ok=True)
     await init_auth_db(settings.auth_database_file)
-    yield
+    # Production cover-fill job (off unless COVER_FILL_ENABLED): a daemon thread that starts
+    # after a delay, so it never delays startup or the health check.
+    runner = cover_fill.start_background(settings)
+    try:
+        yield
+    finally:
+        if runner is not None:
+            await asyncio.to_thread(runner.stop, 2.0)
 
 
 class SpaStaticFiles(StaticFiles):
